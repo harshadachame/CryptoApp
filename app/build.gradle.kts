@@ -2,6 +2,9 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
+
+    kotlin("kapt")
+    id("com.google.dagger.hilt.android") version "2.51.1"
 }
 
 android {
@@ -40,7 +43,6 @@ android {
 }
 
 dependencies {
-
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -49,6 +51,7 @@ dependencies {
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
+    implementation(libs.ads.mobile.sdk)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -58,11 +61,22 @@ dependencies {
     debugImplementation(libs.androidx.ui.test.manifest)
 
     // Retrofit core library
-    implementation ("com.squareup.retrofit2:retrofit:2.9.0") // Use the latest stable version
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
 
-    // Converter library for parsing JSON responses (e.g., Gson)
-    implementation ("com.squareup.retrofit2:converter-gson:2.9.0") // Use the latest stable version
+    // Converter library for parsing JSON responses
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
 
-    // Optional: OkHttp logging interceptor for network request/response logging
-    implementation ("com.squareup.okhttp3:logging-interceptor:4.11.0") // Use the latest stable version
+    // OkHttp logging interceptor
+    implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+
+    // Hilt dependencies
+    implementation("com.google.dagger:hilt-android:2.51.1")
+
+
+    // Hilt for AndroidX navigation
+    implementation("androidx.hilt:hilt-navigation-fragment:1.2.0")
+    implementation("androidx.hilt:hilt-navigation-compose:1.2.0")
+
+    implementation("com.google.dagger:hilt-android:2.51.1")
+    kapt("com.google.dagger:hilt-android-compiler:2.51.1")
 }
