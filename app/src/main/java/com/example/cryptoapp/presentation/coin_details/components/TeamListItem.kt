@@ -1,6 +1,5 @@
 package com.example.cryptoapp.presentation.coin_details.components
 
-import android.graphics.fonts.FontStyle
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -10,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.cryptoapp.data.remote.dto.TeamMember
 
 @Composable
 fun TeamListItem(
@@ -22,14 +22,14 @@ fun TeamListItem(
     ) {
         Text(
             text = teamMember.name,
-            style = MaterialTheme.typography.h4
+            style = MaterialTheme.typography.headlineSmall
         )
         Spacer(modifier = Modifier.height(4.dp))
 
         Text(
             text = teamMember.position,
-            style = MaterialTheme.typography.body2,
-            fontStyle = FontStyle.Italic
+            style = MaterialTheme.typography.bodySmall,
+            fontStyle = androidx.compose.ui.text.font.FontStyle.Italic
         )
 
     }

@@ -38,7 +38,7 @@ class CoinDetailsViewModel @Inject constructor(
         getCoinUseCase(coinId).onEach { result ->
             when (result) {
                 is Resource.Success -> {
-                    _state.value = CoinDetailsState(coins = result.data)
+                    _state.value = CoinDetailsState(coin = result.data)
                 }
 
                 is Resource.Error -> {

@@ -1,6 +1,6 @@
 package com.example.cryptoapp.domain.model
 
-import com.example.cryptoapp.data.remote.dto.teamMember
+import com.example.cryptoapp.data.remote.dto.TeamMember
 
 data class CoinDetail(
     val coinId: String,
@@ -10,6 +10,6 @@ data class CoinDetail(
     val rank : Int,
     val isActive : Boolean,
     val tags : List<String>,
-    val team : List<teamMember>
+    val team : List<TeamMember>
 
 )
